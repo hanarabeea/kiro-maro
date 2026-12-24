@@ -4,21 +4,7 @@ import { ToastList } from "@/components/ToastList";
 import { MusicButton } from "@/components/MusicButton";
 import { MainContent } from "@/sections/MainContent";
 import { OpeningOverlay } from "@/components/OpeningOverlay";
-
-// The couple's song: put the full album version of "A Thousand Years" (4:45) in
-// src/assets as a-thousand-years.mp3 (or .m4a). It starts at 0:53, the quiet
-// build-up right before the first chorus. Until the file exists, the
-// template's original music plays instead.
-const songFiles = import.meta.glob<string>("../assets/a-thousand-years.{mp3,m4a}", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const songUrl: string | undefined = Object.values(songFiles)[0];
-const SONG_START = songUrl ? 53 : 0;
-const MUSIC_SRC = songUrl
-  ? `${songUrl}#t=${SONG_START}`
-  : "https://lafincapremium.thedigitalyes.com/assets/intro-music-CzqJOUtA.mp3";
+import MUSIC_SRC from "@/assets/a-thousand-years.mp3"; // "A Thousand Years", violin cover
 
 export const AppChrome = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -188,11 +174,7 @@ export const AppChrome = () => {
         ref={audioRef}
         src={MUSIC_SRC}
         preload="auto"
-        onEnded={(event) => {
-          // Loop back to the chosen part, not to the beginning of the track.
-          event.currentTarget.currentTime = SONG_START;
-          event.currentTarget.play().catch(() => {});
-        }}
+        loop
         playsInline
         className="box-border caret-transparent hidden outline-[3px]"
       ></audio>
