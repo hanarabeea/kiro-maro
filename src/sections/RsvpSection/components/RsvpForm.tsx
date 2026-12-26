@@ -5,8 +5,8 @@ import { DrawingPad } from "@/sections/RsvpSection/components/DrawingPad";
 import { AttendanceOptions } from "@/sections/RsvpSection/components/AttendanceOptions";
 
 const fieldClass =
-  "w-full rounded-md border border-[#3c4736]/10 bg-[#ebe6d9] px-4 py-3 text-sm text-[#3c4736] placeholder:text-[#3c4736]/40 outline-none focus:border-[#3c4736]/40";
-const labelClass = "mb-2 block text-sm text-[#3c4736]";
+  "w-full rounded-md border border-[#2c3e5a]/10 bg-[#ebe6d9] px-4 py-3 text-sm text-[#2c3e5a] placeholder:text-[#2c3e5a]/40 outline-none focus:border-[#2c3e5a]/40";
+const labelClass = "mb-2 block text-sm text-[#2c3e5a]";
 
 export const RsvpForm = () => {
   const { t } = useLanguage();
@@ -43,7 +43,7 @@ export const RsvpForm = () => {
 
   if (sent) {
     return (
-      <div className="font-span rounded-xl bg-[#faf8f4] px-6 py-12 text-center text-[#3c4736] shadow-sm">
+      <div className="font-span rounded-xl bg-[#faf8f4] px-6 py-12 text-center text-[#2c3e5a] shadow-sm">
         <p className="text-xl">{t("rsvp.thanks")}</p>
       </div>
     );
@@ -96,8 +96,8 @@ export const RsvpForm = () => {
               aria-pressed={messageType === type}
               className={`flex-1 rounded-md border py-2 text-xs ${
                 messageType === type
-                  ? "border-[#3c4736] bg-[#3c4736] text-white"
-                  : "border-[#3c4736]/20 bg-transparent text-[#3c4736]"
+                  ? "border-[#96b2d7] bg-[#96b2d7] text-[#2c3e5a]"
+                  : "border-[#2c3e5a]/20 bg-transparent text-[#2c3e5a]"
               }`}
             >
               {t(type === "written" ? "rsvp.written" : "rsvp.drawn")}
@@ -123,7 +123,7 @@ export const RsvpForm = () => {
       <button
         type="submit"
         disabled={sending}
-        className="flex w-full items-center justify-center gap-2 rounded-md bg-[#3c4736] px-4 py-3 text-sm text-white disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-md bg-[#96b2d7] px-4 py-3 text-sm font-semibold text-[#2c3e5a] disabled:opacity-60"
       >
         <Send size={16} />
         {sending ? t("rsvp.sending") : t("rsvp.send")}

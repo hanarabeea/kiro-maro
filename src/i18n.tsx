@@ -45,6 +45,7 @@ const translations = {
     "gift.bank": "Bank transfer",
     "credit.madeBy": "Made with love by",
     "credit.rights": "All rights reserved.",
+    "photo.caption": "Happily Ever After",
     "rsvp.subtitle": "We hope to have you with us",
     "rsvp.attend": "Will you attend? *",
     "rsvp.yes": "Yes, I will attend",
@@ -73,8 +74,9 @@ const translations = {
     "church.time": "Saturday, 4:30 PM",
     "reception.title": "Reception",
     "reception.name": "Triumph Plaza Hotel",
+    "reception.hall": "Ramses Hall",
     "reception.address": "Heliopolis, Cairo",
-    "reception.time": "Saturday, 7:00 PM",
+    "reception.time": "Saturday, 6:30 PM",
   },
   ar: {
     "hero.weAreGettingMarried": "نتشرف بدعوتكم لزفافنا",
@@ -117,6 +119,7 @@ const translations = {
     "gift.bank": "تحويل بنكي",
     "credit.madeBy": "صُنع بحب بواسطة",
     "credit.rights": "جميع الحقوق محفوظة.",
+    "photo.caption": "في سعادة وهناء إلى الأبد",
     "rsvp.subtitle": "نأمل أن تكونوا معنا",
     "rsvp.attend": "هل ستحضر؟ *",
     "rsvp.yes": "نعم، سأحضر",
@@ -145,8 +148,9 @@ const translations = {
     "church.time": "السبت، ٤:٣٠ م",
     "reception.title": "حفل الاستقبال",
     "reception.name": "فندق تريومف بلازا",
+    "reception.hall": "قاعة رمسيس",
     "reception.address": "مصر الجديدة، القاهرة",
-    "reception.time": "السبت، ٧:٠٠ م",
+    "reception.time": "السبت، ٦:٣٠ م",
   },
 } as const;
 

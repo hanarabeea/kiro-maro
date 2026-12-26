@@ -9,6 +9,16 @@ export const HeroSection = () => {
         <HeroVideo />
       </div>
       <div className="absolute bg-black/60 box-border caret-transparent outline-[3px] z-[1] inset-0"></div>
+      {/* Melts only the picture's very bottom, below the RSVP button, into the
+          countdown's blue so the birds stay clear. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[clamp(2.25rem,calc(24svh-90px),7rem)]"
+        style={{
+          background:
+            "linear-gradient(to top, #96b2d7 0%, #96b2d7 8%, rgb(150 178 215 / 0.86) 24%, rgb(150 178 215 / 0.6) 44%, rgb(150 178 215 / 0.28) 66%, rgb(150 178 215 / 0.08) 85%, rgb(150 178 215 / 0) 100%)",
+        }}
+      ></div>
       <HeroTitle />
       <HeroRsvpButton />
     </section>

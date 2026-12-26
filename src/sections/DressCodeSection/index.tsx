@@ -9,7 +9,7 @@ export const DressCodeSection = () => {
       <div className="box-border caret-transparent max-w-xl outline-[3px] mx-auto">
         <div className="box-border caret-transparent outline-[3px] text-center">
           <Reveal>
-            <h2 className="text-[#3c4736] text-5xl box-border caret-transparent tracking-[-1.2px] leading-[48px] outline-[3px] mb-3 font-classic_script_mn md:text-6xl md:tracking-[-1.5px] md:leading-[60px]">
+            <h2 className="text-[#2c3e5a] text-5xl box-border caret-transparent tracking-[-1.2px] leading-[48px] outline-[3px] mb-3 font-classic_script_mn md:text-6xl md:tracking-[-1.5px] md:leading-[60px]">
               {t("dress.title")}
             </h2>
           </Reveal>

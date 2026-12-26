@@ -8,7 +8,7 @@ import { useLanguage } from "@/i18n";
 const calendarUrl = `${import.meta.env.BASE_URL}wedding.ics`;
 
 export const buttonClass =
-  "font-span flex w-full items-center justify-center gap-2 rounded-md border border-[#3c4736]/15 bg-[#ece7da] px-4 py-2.5 text-sm text-[#3c4736]";
+  "font-span flex w-full items-center justify-center gap-2 rounded-md border border-[#2c3e5a]/15 bg-[#ece7da] px-4 py-2.5 text-sm text-[#2c3e5a]";
 
 export const LocationActions = () => {
   const { t } = useLanguage();

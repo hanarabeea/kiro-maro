@@ -4,7 +4,7 @@ export const SectionDivider = () => {
   return (
     <div
       aria-hidden="true"
-      className="flex items-center justify-center gap-4 bg-[#f1ebdf] px-6 py-8 text-[#3c4736]/50"
+      className="flex items-center justify-center gap-4 bg-[#f1ebdf] px-6 py-8 text-[#2c3e5a]/50"
     >
       <span
         className="h-px w-20 md:w-32"

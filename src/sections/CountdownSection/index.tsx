@@ -6,7 +6,7 @@ import { CountdownGrid } from "@/sections/CountdownSection/components/CountdownG
 export const CountdownSection = () => {
   const { t } = useLanguage();
   return (
-    <section className="bg-[#727c5a] box-border caret-transparent outline-[3px] overflow-hidden px-6 py-20 md:px-12 md:py-32">
+    <section className="relative z-[1] -mt-2 bg-[#96b2d7] box-border caret-transparent outline-[3px] overflow-hidden px-6 py-20 md:px-12 md:py-32">
       <div className="box-border caret-transparent max-w-4xl outline-[3px] text-center mx-auto px-4">
         <Reveal variant="scale">
           <img
@@ -16,19 +16,19 @@ export const CountdownSection = () => {
           />
         </Reveal>
         <Reveal>
-          <h2 className="text-white text-4xl box-border caret-transparent leading-10 outline-[3px] mb-3 font-classic_script_mn md:text-6xl md:leading-[60px]">
+          <h2 className="text-[#2c3e5a] text-4xl box-border caret-transparent leading-10 outline-[3px] mb-3 font-classic_script_mn md:text-6xl md:leading-[60px]">
             {t("count.title")}
           </h2>
         </Reveal>
         <Reveal delay={0.15}>
-          <p className="text-white/60 text-sm box-border caret-transparent tracking-[1.4px] leading-5 outline-[3px] uppercase mb-8 md:mb-12">
+          <p className="text-[#2c3e5a]/85 text-sm box-border caret-transparent tracking-[1.4px] leading-5 outline-[3px] uppercase mb-8 md:mb-12">
             {t("count.subtitle")}
           </p>
         </Reveal>
         <Reveal delay={0.25}>
           <CountdownGrid />
         </Reveal>
-        <p className="text-white/60 text-sm box-border caret-transparent tracking-[1.4px] leading-5 outline-[3px] uppercase mt-8">
+        <p className="text-[#2c3e5a]/85 text-sm box-border caret-transparent tracking-[1.4px] leading-5 outline-[3px] uppercase mt-8">
           {t("hero.date")}
         </p>
       </div>
