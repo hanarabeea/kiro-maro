@@ -1,12 +1,12 @@
-import { CalendarDays } from "lucide-react";
+import { useState } from "react";
+import { CalendarDays, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/i18n";
 
-// Apple devices: a real file (static/wedding.ics) that opens straight in Calendar
+// iPhone Calendar: a real file (static/wedding.ics) that opens straight in Calendar
 // with both events. Its times are UTC (Cairo is UTC+2 that day).
 const icsUrl = `${import.meta.env.BASE_URL}wedding.ics`;
 
-// Android and everything else: Google Calendar's own link, because Android often
-// just downloads .ics files. It takes one event only, so the reception is in the
+// Google Calendar's own link, because Android often just downloads .ics files. It takes one event only, so the reception is in the
 // details. The end time isn't announced: 11 PM only blocks out the evening.
 const googleUrl = `https://calendar.google.com/calendar/render?${new URLSearchParams({
   action: "TEMPLATE",
@@ -23,29 +23,39 @@ const googleUrl = `https://calendar.google.com/calendar/render?${new URLSearchPa
   ].join("\n"),
 })}`;
 
-// iPads report themselves as "Macintosh"; Macs open .ics files in Calendar too.
-const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
-
 export const buttonClass =
   "font-span flex w-full items-center justify-center gap-2 rounded-md border border-[#2c3e5a]/15 bg-[#ece7da] px-4 py-2.5 text-sm text-[#2c3e5a]";
 
+const optionClass =
+  "font-span flex min-h-12 items-center justify-center rounded-md bg-[#96b2d7] px-2 py-2.5 text-center text-sm font-semibold text-[#2c3e5a]";
+
 export const LocationActions = () => {
   const { t } = useLanguage();
-  const apple = { href: icsUrl };
-  const google = { href: googleUrl, target: "_blank", rel: "noopener noreferrer" };
+  const [open, setOpen] = useState(false);
 
   return (
-    <div className="mx-auto mt-4 flex w-full max-w-md flex-col gap-1">
-      <a {...(isApple ? apple : google)} className={buttonClass}>
+    <div className="mx-auto mt-4 w-full max-w-md">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-controls="calendar-options"
+        className={buttonClass}
+      >
         <CalendarDays size={16} />
         {t("loc.calendar")}
-      </a>
-      <a
-        {...(isApple ? google : apple)}
-        className="font-span mx-auto px-3 py-2 text-xs text-[#2c3e5a]/80 underline underline-offset-4"
-      >
-        {t(isApple ? "loc.calendarGoogle" : "loc.calendarApple")}
-      </a>
+        <ChevronDown size={16} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <div id="calendar-options" className="mt-3 grid grid-cols-2 gap-3">
+          <a href={googleUrl} target="_blank" rel="noopener noreferrer" className={optionClass}>
+            {t("loc.calendarGoogle")}
+          </a>
+          <a href={icsUrl} className={optionClass}>
+            {t("loc.calendarApple")}
+          </a>
+        </div>
+      )}
     </div>
   );
 };
