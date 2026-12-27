@@ -1,6 +1,6 @@
 import { HeroVideo } from "@/sections/HeroSection/components/HeroVideo";
 import { HeroTitle } from "@/sections/HeroSection/components/HeroTitle";
-import { HeroRsvpButton } from "@/sections/HeroSection/components/HeroRsvpButton";
+import { HeroExploreButton } from "@/sections/HeroSection/components/HeroExploreButton";
 
 export const HeroSection = () => {
   return (
@@ -9,7 +9,7 @@ export const HeroSection = () => {
         <HeroVideo />
       </div>
       <div className="absolute bg-black/60 box-border caret-transparent outline-[3px] z-[1] inset-0"></div>
-      {/* Melts only the picture's very bottom, below the RSVP button, into the
+      {/* Melts only the picture's very bottom, below the explore button, into the
           countdown's blue so the birds stay clear. */}
       <div
         aria-hidden="true"
@@ -20,7 +20,7 @@ export const HeroSection = () => {
         }}
       ></div>
       <HeroTitle />
-      <HeroRsvpButton />
+      <HeroExploreButton />
     </section>
   );
 };

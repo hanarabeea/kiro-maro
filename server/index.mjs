@@ -21,14 +21,15 @@ const port = Number(process.env.PORT || 3001);
 
 const clean = (value, max) => String(value ?? "").trim().slice(0, max);
 
-// Very small in-memory rate limit: 5 requests per IP per 10 minutes.
+// Very small in-memory rate limit: 20 requests per IP per 10 minutes (families and
+// mobile networks often share one IP).
 const hits = new Map();
 const tooMany = (ip) => {
   const now = Date.now();
   const recent = (hits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
   recent.push(now);
   hits.set(ip, recent);
-  return recent.length > 5;
+  return recent.length > 20;
 };
 
 const sendJson = (res, status, body) => {
@@ -51,7 +52,12 @@ const readBody = (req) =>
   });
 
 const handleRsvp = async (req, res) => {
-  const ip = req.socket.remoteAddress || "unknown";
+  // Behind nginx every request comes from this machine, so use the guest's address
+  // that nginx passes on (the last one listed); otherwise all guests share one limit.
+  const direct = req.socket.remoteAddress || "unknown";
+  const viaProxy = /^(::ffff:)?127\.|^::1$/.test(direct);
+  const forwarded = req.headers["x-real-ip"] || String(req.headers["x-forwarded-for"] || "").split(",").pop().trim();
+  const ip = (viaProxy && forwarded) || direct;
   if (tooMany(ip)) return sendJson(res, 429, { error: "Too many requests" });
 
   let data;

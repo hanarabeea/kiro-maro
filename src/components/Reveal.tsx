@@ -6,6 +6,8 @@ type RevealProps = {
   className?: string;
   // Element to render, e.g. "li" inside lists.
   as?: ElementType;
+  // Link target, for as="a".
+  href?: string;
   // Seconds to wait before the animation starts (use it to stagger items).
   delay?: number;
   duration?: number;
@@ -30,6 +32,7 @@ export const Reveal = ({
   children,
   className = "",
   as: Tag = "div",
+  href,
   delay = 0,
   duration = 0.6,
   variant = "up",
@@ -68,6 +71,7 @@ export const Reveal = ({
   return (
     <Tag
       ref={ref}
+      href={href}
       className={`transition-[opacity,transform] ease-out ${shown ? (variant === "fade" ? "opacity-100" : "opacity-100 translate-x-0 translate-y-0 scale-100") : hidden[variant]} ${className}`}
       style={{ transitionDuration: `${duration}s`, transitionDelay: `${delay}s` }}
     >

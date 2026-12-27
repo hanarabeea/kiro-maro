@@ -29,7 +29,7 @@ export const DayDetailsSection = () => {
 
       <div className="px-4 pb-12 md:pb-20">
         <Reveal>
-          <div className="mx-auto mb-10 max-w-md text-center">
+          <div id="details" className="mx-auto mb-10 max-w-md scroll-mt-6 text-center">
             <img src={champagne} alt="" className="mx-auto mb-10 mt-2 w-14 max-w-full md:w-16" />
             <h2 className="mb-3 font-classic_script_mn text-4xl leading-10 text-[#2c3e5a] md:text-6xl md:leading-[60px]">
               {t("day.title")}

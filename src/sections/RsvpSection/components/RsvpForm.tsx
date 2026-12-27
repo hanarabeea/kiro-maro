@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react";
-import { Send } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { CircleCheck, Send } from "lucide-react";
 import { useLanguage } from "@/i18n";
 import { DrawingPad } from "@/sections/RsvpSection/components/DrawingPad";
 import { AttendanceOptions } from "@/sections/RsvpSection/components/AttendanceOptions";
@@ -11,7 +11,16 @@ const labelClass = "mb-2 block text-sm text-[#2c3e5a]";
 export const RsvpForm = () => {
   const { t } = useLanguage();
   const [attending, setAttending] = useState<"yes" | "no">("yes");
-  const [sent, setSent] = useState(false);
+  // What was sent, once the server confirms the email really went out.
+  const [sent, setSent] = useState<{ name: string; attending: "yes" | "no"; message: boolean } | null>(null);
+  const confirmationRef = useRef<HTMLDivElement>(null);
+
+  // The form is much taller than the confirmation: bring it into view.
+  useEffect(() => {
+    if (!sent) return;
+    confirmationRef.current?.focus({ preventScroll: true });
+    confirmationRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [sent]);
 
   const [messageType, setMessageType] = useState<"written" | "drawn">("written");
   const [drawing, setDrawing] = useState<string | null>(null);
@@ -32,8 +41,10 @@ export const RsvpForm = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!response.ok) throw new Error("Request failed");
-      setSent(true);
+      // Only the RSVP server answers { ok: true }, so guests never see a false "sent".
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error("Request failed");
+      setSent({ name: data.name.trim(), attending, message: Boolean(data.message?.trim() || data.drawing) });
     } catch {
       setError(true);
     } finally {
@@ -43,8 +54,32 @@ export const RsvpForm = () => {
 
   if (sent) {
     return (
-      <div className="font-span rounded-xl bg-[#faf8f4] px-6 py-12 text-center text-[#2c3e5a] shadow-sm">
-        <p className="text-xl">{t("rsvp.thanks")}</p>
+      <div
+        ref={confirmationRef}
+        role="status"
+        tabIndex={-1}
+        className="font-span rounded-xl bg-[#faf8f4] px-6 py-10 text-center text-[#2c3e5a] shadow-sm outline-none"
+      >
+        <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#96b2d7]">
+          <CircleCheck size={32} strokeWidth={1.5} />
+        </span>
+        <p className="mb-3 break-words text-2xl font-semibold leading-8">
+          {t("rsvp.thanks")} <bdi>{sent.name}</bdi>
+        </p>
+        <p className="text-lg leading-7">{t(sent.attending === "yes" ? "rsvp.sentYes" : "rsvp.sentNo")}</p>
+        {sent.message && <p className="mt-2 text-lg leading-7">{t("rsvp.sentMessage")}</p>}
+        <button
+          type="button"
+          onClick={() => {
+            setSent(null);
+            setAttending("yes");
+            setMessageType("written");
+            setDrawing(null);
+          }}
+          className="mt-6 px-3 py-2 text-sm underline underline-offset-4"
+        >
+          {t("rsvp.another")}
+        </button>
       </div>
     );
   }
@@ -118,7 +153,7 @@ export const RsvpForm = () => {
         )}
       </div>
 
-      {error && <p className="mb-4 text-center text-sm text-red-700">{t("rsvp.error")}</p>}
+      {error && <p role="alert" className="mb-4 text-center text-sm text-red-700">{t("rsvp.error")}</p>}
 
       <button
         type="submit"
