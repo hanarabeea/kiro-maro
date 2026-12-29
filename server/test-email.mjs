@@ -17,7 +17,6 @@ try {
   const sample = buildRsvpEmail({
     name: "Test Guest",
     attending: "Yes",
-    guests: 2,
     message: "This is a test message - if you can read this, RSVP emails work.",
     hasDrawing: false,
     siteUrl: NEXT_PUBLIC_SITE_URL,

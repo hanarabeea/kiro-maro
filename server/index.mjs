@@ -69,7 +69,6 @@ const handleRsvp = async (req, res) => {
 
   const name = clean(data.name, 100);
   const attending = data.attending === "no" ? "No" : "Yes";
-  const guests = attending === "Yes" ? Math.min(Math.max(parseInt(data.guests, 10) || 1, 1), 10) : 0;
   const message = clean(data.message, 500);
 
   if (!name) return sendJson(res, 400, { error: "Name is required" });
@@ -85,7 +84,6 @@ const handleRsvp = async (req, res) => {
   const { subject, text, html } = buildRsvpEmail({
     name,
     attending,
-    guests,
     message,
     hasDrawing: Boolean(drawing),
     siteUrl: NEXT_PUBLIC_SITE_URL,

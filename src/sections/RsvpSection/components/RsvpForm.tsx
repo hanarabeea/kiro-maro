@@ -103,23 +103,6 @@ export const RsvpForm = () => {
 
       <AttendanceOptions value={attending} onChange={setAttending} />
 
-      {attending === "yes" && (
-        <div className="mb-5">
-          <label htmlFor="rsvp-guests" className={labelClass}>
-            {t("rsvp.guests")}
-          </label>
-          <input
-            id="rsvp-guests"
-            name="guests"
-            type="number"
-            min={1}
-            max={10}
-            defaultValue={1}
-            className={`${fieldClass} w-24`}
-          />
-        </div>
-      )}
-
       <div className="mb-6">
         <span className={labelClass}>{t("rsvp.message")}</span>
         <div className="mb-3 flex gap-3">

@@ -25,14 +25,14 @@ const row = (label, valueHtml) => `
     <td style="padding:14px 0;border-bottom:1px solid #e6dfcf;vertical-align:top;font:16px ${SERIF};color:${INK};">${valueHtml}</td>
   </tr>`;
 
-export const buildRsvpEmail = ({ name, attending, guests, message, hasDrawing, siteUrl, receivedAt = new Date() }) => {
+export const buildRsvpEmail = ({ name, attending, message, hasDrawing, siteUrl, receivedAt = new Date() }) => {
   const yes = attending === "Yes";
   const when = formatDate(receivedAt);
 
   // Subjects are plain-text headers: keep them on one line (no header injection).
   const subjectName = name.replace(/\s+/g, " ");
   const subject = yes
-    ? `RSVP · ${subjectName} · Attending${guests > 1 ? ` (${guests} guests)` : ""}`
+    ? `RSVP · ${subjectName} · Attending`
     : `RSVP · ${subjectName} · Can't attend`;
 
   const badge = yes
@@ -73,7 +73,6 @@ export const buildRsvpEmail = ({ name, attending, guests, message, hasDrawing, s
             <div dir="auto" style="font:26px ${SERIF};color:${INK};">${escapeHtml(name)}</div>
             <div style="margin-top:12px;">${badge}</div>
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;border-top:1px solid #e6dfcf;">
-              ${yes ? row("Guests", `${guests} ${guests === 1 ? "person" : "people"}`) : ""}
               ${row("Message", messageBlock)}
               ${row("Received", escapeHtml(when))}
               ${drawingBlock}
@@ -96,7 +95,6 @@ export const buildRsvpEmail = ({ name, attending, guests, message, hasDrawing, s
     "",
     `Name: ${name}`,
     `Attending: ${yes ? "Yes" : "No"}`,
-    ...(yes ? [`Guests: ${guests}`] : []),
     `Message: ${message || "-"}`,
     ...(hasDrawing ? ["Handwritten message: attached as message.png"] : []),
     `Received: ${when}`,
